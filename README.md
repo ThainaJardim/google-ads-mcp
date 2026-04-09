@@ -34,7 +34,20 @@ use_proto_plus: true
 
 > `login_customer_id` is required if you access accounts through an MCC (Manager account). Use digits only, no dashes.
 
+## Quick start
+
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) (if you don't have it):
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+
+2. Create your `google-ads.yaml` with your credentials (see [Getting Google Ads credentials](#getting-google-ads-credentials))
+
+3. Add the MCP server config to your client (see below) — no `git clone` or `pip install` needed
+
 ## Setup
+
+Just point your MCP client directly to the GitHub URL. `uvx` handles the rest.
 
 ### Cursor
 
@@ -44,11 +57,10 @@ Add to `~/.cursor/mcp.json`:
 {
   "mcpServers": {
     "GoogleAds": {
-      "command": "uv",
+      "command": "uvx",
       "args": [
-        "run",
-        "--directory",
-        "/path/to/google-ads-mcp",
+        "--from",
+        "git+https://github.com/ThainaJardim/google-ads-mcp.git",
         "google-ads-mcp"
       ],
       "env": {
@@ -67,11 +79,10 @@ Add to `~/.claude/settings.json`:
 {
   "mcpServers": {
     "GoogleAds": {
-      "command": "uv",
+      "command": "uvx",
       "args": [
-        "run",
-        "--directory",
-        "/path/to/google-ads-mcp",
+        "--from",
+        "git+https://github.com/ThainaJardim/google-ads-mcp.git",
         "google-ads-mcp"
       ],
       "env": {
@@ -85,6 +96,28 @@ Add to `~/.claude/settings.json`:
 ### Claude Desktop
 
 Add to your [Claude Desktop config](https://modelcontextprotocol.io/quickstart/user):
+
+```json
+{
+  "mcpServers": {
+    "GoogleAds": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/ThainaJardim/google-ads-mcp.git",
+        "google-ads-mcp"
+      ],
+      "env": {
+        "GOOGLE_ADS_CREDENTIALS": "/path/to/google-ads.yaml"
+      }
+    }
+  }
+}
+```
+
+### Local (from cloned repo)
+
+If you prefer to clone and run locally:
 
 ```json
 {
