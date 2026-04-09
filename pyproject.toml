@@ -1,0 +1,31 @@
+[project]
+name = "google-ads-mcp"
+version = "0.1.0"
+description = "MCP server for querying Google Ads API via GAQL"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+keywords = ["mcp", "google-ads", "gaql", "model-context-protocol"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "google-ads>=29.0.0",
+    "google-auth>=2.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+Repository = "https://github.com/thaina-aguiar/google-ads-mcp"
+
+[project.scripts]
+google-ads-mcp = "google_ads_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
