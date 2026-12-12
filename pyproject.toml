@@ -1,7 +1,7 @@
 [project]
 name = "google-ads-mcp"
 version = "0.1.0"
-description = "MCP server for querying Google Ads API via GAQL"
+description = "MCP server for querying and updating Google Ads campaigns"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -14,11 +14,14 @@ classifiers = [
     "Topic :: Software Development :: Libraries",
 ]
 dependencies = [
-    "mcp[cli]>=1.0.0",
+    "mcp[cli]>=1.0.0,<2",
     "google-ads>=29.0.0",
     "google-auth>=2.0.0",
     "pyyaml>=6.0",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
 
 [project.urls]
 Repository = "https://github.com/thaina-aguiar/google-ads-mcp"

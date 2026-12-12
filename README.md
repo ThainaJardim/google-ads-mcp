@@ -1,6 +1,6 @@
 # Google Ads MCP Server
 
-An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that connects AI assistants to the Google Ads API. Query campaigns, explore account structures, and discover resource fields — all through natural language via any MCP-compatible client.
+An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that connects AI assistants to the Google Ads API. Query campaigns, pause or enable them, update a daily budget, explore account structures, and discover resource fields through any MCP-compatible client.
 
 ## Tools
 
@@ -9,6 +9,10 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that c
 | `list_customers` | List accessible customer accounts under your MCC |
 | `run_gaql_query` | Execute any [GAQL](https://developers.google.com/google-ads/api/docs/query/overview) query |
 | `list_resource_fields` | Discover available fields for a resource type (campaign, ad_group, etc.) |
+| `update_campaign_status` | Pause or enable a campaign (`ENABLED` or `PAUSED`) |
+| `update_campaign_budget` | Set a campaign's standard daily budget in account currency |
+
+`update_campaign_status` and `update_campaign_budget` write to the live account. Pass `validate_only: true` to ask the API to check the change without applying it. Removing a campaign is not supported. A shared budget is updated for every campaign that uses it; the budget response includes `explicitly_shared` when that happens.
 
 ## Prerequisites
 
